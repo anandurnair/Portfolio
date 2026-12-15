@@ -180,7 +180,7 @@ header{gap:10px}
 @page{size:A4;margin:14mm}
 @media print{
 html,body,body:has(dialog[open]){color:black;background:white;margin:0;height:auto;overflow:visible;color-scheme:light}
-body>*:not(#resume),#resume button{display:none!important}
+body>*:not(#resume),#resume button,#downloadResume{display:none!important}
 #resume{display:block;position:static;width:100%;height:auto;max-width:none;max-height:none;background:white;border:none;margin:0;color:black;overflow:visible}
 #resume::backdrop{background:white}
 #resume .panel{padding:0}
@@ -285,7 +285,10 @@ body>*:not(#resume),#resume button{display:none!important}
 <h2 id="resumeTitle">Anandu R Nair</h2>
 <h4>Full Stack Software Engineer</h4>
 <p>Hyderabad, India &nbsp; <a href="mailto:anandurnair20@gmail.com">anandurnair20@gmail.com</a> &nbsp; <a href="tel:+918136828074">+91 81368 28074</a><br><a href="https://github.com/anandurnair" target="_blank" rel="noopener noreferrer">GitHub</a> &nbsp; <a href="https://www.linkedin.com/in/anandurnair1/" target="_blank" rel="noopener noreferrer">LinkedIn</a></p>
-<button class="btn primary" id="print">Print or save as PDF</button>
+<div class="actions" style="flex-wrap:wrap;margin:0 0 18px">
+<a id="downloadResume" class="btn primary" style="display:none;text-decoration:none" href="./Anandu_R_Nair_Resume.pdf" download="Anandu_R_Nair_Resume.pdf">Download résumé</a>
+<button class="btn" id="print">Print summary</button>
+</div>
 <h3>Profile</h3>
 <p>Full stack engineer with 2+ years of experience building production web applications and SaaS platforms. I develop React interfaces, Node.js APIs, offline workflows, and real-time features.</p>
 <h3>Experience</h3>
@@ -326,7 +329,15 @@ document.querySelectorAll('dialog').forEach(d=>{
     if(e.target===d&&(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom))d.close();
   });
 });
-el('showResume').onclick=()=>openPanel('resume');
+el('showResume').onclick=async()=>{
+  openPanel('resume');
+  const link=el('downloadResume');
+  if(location.protocol==='file:'){link.style.display='flex';return}
+  try{
+    const response=await fetch(link.href,{method:'HEAD',cache:'no-store'});
+    link.style.display=response.ok && /application\/(pdf|octet-stream)/i.test(response.headers.get('content-type')||'')?'flex':'none';
+  }catch{link.style.display='none'}
+};
 el('print').onclick=()=>window.print();
 const copy=el('copy'),label=copy.innerHTML;
 let reset;
