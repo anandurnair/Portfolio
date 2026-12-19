@@ -51,9 +51,10 @@ h1{font-size:clamp(3rem,6.5vw,6.15rem);margin:19px 0 21px;letter-spacing:-.068em
 .place svg{color:#9caead}
 .place span{width:4px;height:4px;border-radius:100%;background:#5c736d;margin:0 4px}
 .visual{width:53%;aspect-ratio:1;position:absolute;right:-5%;top:49%;transform:translateY(-50%)}
-#knot{width:100%;height:100%;display:block;cursor:grab}
+#knot{background:center/contain no-repeat url("./knot.webp");width:100%;height:100%;display:block;cursor:grab}
 #knot:active{cursor:grabbing}
 #motion{position:absolute;right:5%;bottom:12%;height:36px;width:36px;border:1px solid #324642;border-radius:50%;display:grid;place-items:center;color:#b1c6c0;background:#08110f}
+#motion[hidden]{display:none}
 #motion:hover{color:var(--mint);border-color:var(--mint)}
 #motion svg{width:15px;height:15px}
 .stack{border-block:1px solid var(--line);background:#0a0e0e}
@@ -210,7 +211,7 @@ body>*:not(#resume),#resume button,#downloadResume{display:none!important}
 <g fill="#70efcc"><circle cx="495" cy="300" r="1.4" opacity=".1"/><circle cx="119" cy="466" r="0.85" opacity=".2"/><circle cx="317" cy="104" r="0.85" opacity=".3"/><circle cx="451" cy="497" r="1.4" opacity=".4"/><circle cx="104" cy="265" r="0.85" opacity=".5"/><circle cx="511" cy="166" r="0.85" opacity=".6"/><circle cx="248" cy="494" r="1.4" opacity=".1"/><circle cx="184" cy="76" r="0.85" opacity=".2"/><circle cx="491" cy="370" r="0.85" opacity=".3"/><circle cx="65" cy="397" r="1.4" opacity=".4"/><circle cx="387" cy="114" r="0.85" opacity=".5"/><circle cx="377" cy="544" r="0.85" opacity=".6"/><circle cx="121" cy="196" r="1.4" opacity=".1"/><circle cx="552" cy="244" r="0.85" opacity=".2"/><circle cx="180" cy="471" r="0.85" opacity=".3"/><circle cx="266" cy="42" r="1.4" opacity=".4"/><circle cx="461" cy="436" r="0.85" opacity=".5"/><circle cx="38" cy="311" r="0.85" opacity=".6"/><circle cx="451" cy="150" r="1.4" opacity=".1"/><circle cx="288" cy="564" r="0.85" opacity=".2"/><circle cx="162" cy="135" r="0.85" opacity=".3"/><circle cx="564" cy="335" r="1.4" opacity=".4"/><circle cx="122" cy="424" r="0.85" opacity=".5"/><circle cx="358" cy="38" r="0.85" opacity=".6"/><circle cx="409" cy="490" r="1.4" opacity=".1"/><circle cx="43" cy="218" r="0.85" opacity=".2"/><circle cx="500" cy="207" r="0.85" opacity=".3"/><circle cx="195" cy="551" r="1.4" opacity=".4"/><circle cx="224" cy="90" r="0.85" opacity=".5"/><circle cx="543" cy="427" r="0.85" opacity=".6"/><circle cx="83" cy="358" r="1.4" opacity=".1"/><circle cx="449" cy="68" r="0.85" opacity=".2"/><circle cx="339" cy="524" r="0.85" opacity=".3"/><circle cx="80" cy="130" r="1.4" opacity=".4"/><circle cx="528" cy="281" r="0.85" opacity=".5"/><circle cx="110" cy="506" r="0.85" opacity=".6"/><circle cx="301" cy="69" r="1.4" opacity=".1"/><circle cx="490" cy="508" r="0.85" opacity=".2"/><circle cx="68" cy="279" r="0.85" opacity=".3"/><circle cx="526" cy="128" r="1.4" opacity=".4"/><circle cx="259" cy="531" r="0.85" opacity=".5"/><circle cx="147" cy="58" r="0.85" opacity=".6"/><circle cx="529" cy="362" r="1.4" opacity=".1"/><circle cx="44" cy="432" r="0.85" opacity=".2"/><circle cx="382" cy="76" r="0.85" opacity=".3"/><circle cx="410" cy="568" r="1.4" opacity=".4"/><circle cx="82" cy="197" r="0.85" opacity=".5"/><circle cx="579" cy="213" r="0.85" opacity=".6"/><circle cx="178" cy="510" r="1.4" opacity=".1"/><circle cx="237" cy="13" r="0.85" opacity=".2"/><circle cx="500" cy="441" r="0.85" opacity=".3"/><circle cx="106" cy="325" r="1.4" opacity=".4"/><circle cx="459" cy="111" r="0.85" opacity=".5"/><circle cx="308" cy="498" r="0.85" opacity=".6"/><circle cx="125" cy="123" r="1.4" opacity=".1"/><circle cx="500" cy="310" r="0.85" opacity=".2"/><circle cx="107" cy="461" r="0.85" opacity=".3"/><circle cx="327" cy="100" r="1.4" opacity=".4"/><circle cx="444" cy="508" r="0.85" opacity=".5"/><circle cx="101" cy="255" r="0.85" opacity=".6"/><circle cx="521" cy="173" r="1.4" opacity=".1"/><circle cx="237" cy="496" r="0.85" opacity=".2"/><circle cx="192" cy="67" r="0.85" opacity=".3"/><circle cx="492" cy="380" r="1.4" opacity=".4"/><circle cx="56" cy="387" r="0.85" opacity=".5"/><circle cx="398" cy="114" r="0.85" opacity=".6"/><circle cx="366" cy="552" r="1.4" opacity=".1"/><circle cx="122" cy="185" r="0.85" opacity=".2"/><circle cx="559" cy="256" r="0.85" opacity=".3"/><circle cx="169" cy="469" r="1.4" opacity=".4"/><circle cx="278" cy="36" r="0.85" opacity=".5"/><circle cx="459" cy="447" r="0.85" opacity=".6"/></g>
 <path d="M72 186h10m-5-5v10M478 91h10m-5-5v10M171 510h10m-5-5v10M543 349h10m-5-5v10" stroke="#68ffd3" stroke-width="1" opacity=".58"/></svg>
 <canvas id="knot" aria-hidden="true" width="720" height="720"></canvas>
-<button id="motion" aria-label="Pause animation"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14" stroke-width="3"/></svg></button>
+<button id="motion" hidden aria-label="Pause animation"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14" stroke-width="3"/></svg></button>
 </div></section></div>
 <aside class="stack" aria-label="Core technologies"><div class="wrap"><b><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="2" fill="currentColor" stroke="none"/><ellipse cx="12" cy="12" rx="11.2" ry="4.3" transform="rotate(0 12 12)"/><ellipse cx="12" cy="12" rx="11.2" ry="4.3" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="11.2" ry="4.3" transform="rotate(120 12 12)"/></svg>React</b>
 <b><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10.5" fill="currentColor"/><path d="M7 16V7l11 14M16 7v6" stroke="#0a0e0e" stroke-width="1.7"/></svg>Next.js</b>
@@ -349,7 +350,7 @@ clock();
 setInterval(clock,10000);
 
 
-(function art(){
+function art(){
   let canvas=el('knot'),motion=el('motion');
   const media=matchMedia('(prefers-reduced-motion: reduce)');
   const {sin,cos,PI}=Math,turn=PI*2;
@@ -358,7 +359,7 @@ setInterval(clock,10000);
   const cross=([x,y,z],[a,b,c])=>[y*c-z*b,z*a-x*c,x*b-y*a];
   function center(u){return [sin(u)+2*sin(2*u),cos(u)-2*cos(2*u),-1.15*sin(3*u)]}
   function mesh(){
-    const data=[],index=[],rows=360,cols=72;
+    const data=[],index=[],rows=240,cols=48;
     for(let r=0;r<=rows;r++){
       const u=r*turn/rows,p=center(u);
       const tangent=normal([cos(u)+4*cos(2*u),-sin(u)+4*sin(2*u),-3.45*cos(3*u)]);
@@ -480,7 +481,7 @@ setInterval(clock,10000);
   }
   let draw;
   try{
-    const gl=canvas.getContext('webgl',{alpha:true,antialias:true,preserveDrawingBuffer:true});
+    const gl=canvas.getContext('webgl',{alpha:true,antialias:true,preserveDrawingBuffer:false});
     draw=gl?gpu(gl):fallback();
   }catch(e){
     const old=canvas.cloneNode(false);
@@ -492,7 +493,7 @@ setInterval(clock,10000);
     draw(.27+.22*sin(t*.38)+ay,-.19+.35*sin(t*.31)+ax,.33+t*.09);
   }
   function size(){
-    const w=Math.min(1480,Math.round(canvas.clientWidth*Math.max(1.65,window.devicePixelRatio||1)));
+    const w=Math.min(960,Math.round(canvas.clientWidth*Math.min(1.5,window.devicePixelRatio||1.25)));
     if(w&&canvas.width!==w)canvas.width=canvas.height=w;
     paint();
   }
@@ -523,6 +524,19 @@ setInterval(clock,10000);
   if('IntersectionObserver' in window)new IntersectionObserver(([entry])=>{onScreen=entry.isIntersecting;sync()}).observe(canvas);
   window.addEventListener('resize',size);
   size();sync();
-})();
+  canvas.style.backgroundImage="none";
+  motion.hidden=false;
+  canvas.addEventListener("webglcontextlost",()=>{
+    moving=false;
+    canvas.style.backgroundImage="";
+    motion.hidden=true;
+  });
+}
+// Give the page a full frame before starting optional graphics.
+requestAnimationFrame(()=>requestAnimationFrame(()=>{
+  if(matchMedia("(prefers-reduced-motion: reduce)").matches || navigator.connection?.saveData)return;
+  if(window.requestIdleCallback)requestIdleCallback(art,{timeout:1500});
+  else setTimeout(art,100);
+}));
 </script>
 </body></html>
