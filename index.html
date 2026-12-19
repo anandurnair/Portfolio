@@ -193,19 +193,17 @@ body>*:not(#resume),#resume button,#downloadResume{display:none!important}
 #resume h4{font-size:11pt;margin:6pt 0 1pt}
 #resume p,#resume a{font-size:10.5pt;color:#172020;line-height:1.45}
 }
-#halo{display:none}
+#sparks{display:none}
 @media screen and (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
-  #halo{display:grid;place-items:center;position:fixed;top:-210px;left:-210px;width:420px;height:420px;pointer-events:none;z-index:100;opacity:0;background:radial-gradient(circle,#68ffd31a,transparent 70%);transition:opacity .2s}
-  #halo.active{opacity:1}
-  #halo::before{content:'';width:28px;height:28px;border:1px solid #68ffd380;border-radius:50%;box-shadow:0 0 12px #68ffd322;transition:transform .2s,background .2s}
-  body:has(:is(a,button,summary):hover) #halo::before{transform:scale(1.45);background:#68ffd314}
-  body:has(dialog[open]) #halo{display:none}
+  #sparks{display:block;position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:100}
+  #sparks i{position:absolute;width:3px;height:3px;border-radius:50%;background:var(--mint);box-shadow:0 0 6px #54ffd4;opacity:0}
+  #sparks i:nth-child(3n){width:9px;height:9px;background:#cbfff3;clip-path:polygon(50% 0,61% 38%,100% 50%,61% 62%,50% 100%,39% 62%,0 50%,39% 38%)}
   .project:hover{border-color:#68ffd3aa;box-shadow:0 0 24px #68ffd312}
   .project:hover .row svg{transform:rotate(90deg)}
   .project .row svg{transition:transform .3s}
 }
 </style><link rel="preload" href="knot.webp" as="image" fetchpriority="high">
-</head><body id="top"><div id="halo" aria-hidden="true"></div>
+</head><body id="top"><div id="sparks" aria-hidden="true"></div>
 <div class="top">
 <header class="wrap">
 <a class="logo" href="#top" aria-label="Anandu R Nair home"><svg aria-hidden="true" viewBox="0 0 40 32"><path d="M0 31 17 1H24L7 31ZM12 31 24 10 36 31H28L24 23 19.5 31Z"/></svg>Anandu R Nair</a>
@@ -318,17 +316,30 @@ body>*:not(#resume),#resume button,#downloadResume{display:none!important}
 </div></dialog><script>
 'use strict';
 const el=id=>document.getElementById(id);
-const halo=el('halo');
+const trail=el('sparks');
 const finePointer=matchMedia('(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference)');
-function hideHalo(){halo.classList.remove('active')}
-window.addEventListener('pointermove',event=>{
-  if(!finePointer.matches||event.pointerType!=='mouse')return hideHalo();
-  halo.style.transform='translate3d('+event.clientX+'px,'+event.clientY+'px,0)';
-  halo.classList.add('active');
+let previous,particle=0;
+window.addEventListener('pointermove',e=>{
+  if(!finePointer.matches||e.pointerType!=='mouse'||e.target.closest('dialog'))return;
+  const x=e.clientX,y=e.clientY;
+  const distance=previous?Math.hypot(x-previous.x,y-previous.y):0;
+  if(previous&&distance<7)return;
+  const count=previous&&e.timeStamp-previous.time<75?Math.min(3,Math.max(1,Math.floor(distance/11))):1;
+  for(let i=0;i<count;i++){
+    const dot=trail.children[particle]||trail.appendChild(document.createElement('i'));
+    particle=(particle+1)%28;
+    dot.getAnimations().forEach(a=>a.cancel());
+    dot.style.left=(x+((previous?.x??x)-x)*i/count+Math.random()*8-4)+'px';
+    dot.style.top=(y+((previous?.y??y)-y)*i/count+Math.random()*8-4)+'px';
+    dot.animate([
+      {transform:'translate(-50%,-50%) scale(.5)',opacity:.75},
+      {transform:'translate(-50%,-50%) scale(1)',opacity:1,offset:.18},
+      {transform:'translate('+(Math.random()*30-15)+'px,'+(Math.random()*24-6)+'px) rotate(80deg) scale(0)',opacity:0}
+    ],320+Math.random()*180);
+  }
+  previous={x,y,time:e.timeStamp};
 },{passive:true});
-document.documentElement.addEventListener('pointerleave',hideHalo);
-window.addEventListener('blur',hideHalo);
-document.addEventListener('keydown',hideHalo);
+document.documentElement.addEventListener('pointerleave',()=>{previous=null});
 const nav=el('nav'),menu=el('menu');
 function setMenu(open){
   menu.setAttribute('aria-expanded',String(open));
