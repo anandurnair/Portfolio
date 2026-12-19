@@ -193,8 +193,19 @@ body>*:not(#resume),#resume button,#downloadResume{display:none!important}
 #resume h4{font-size:11pt;margin:6pt 0 1pt}
 #resume p,#resume a{font-size:10.5pt;color:#172020;line-height:1.45}
 }
+#halo{display:none}
+@media screen and (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+  #halo{display:grid;place-items:center;position:fixed;top:-210px;left:-210px;width:420px;height:420px;pointer-events:none;z-index:100;opacity:0;background:radial-gradient(circle,#68ffd31a,transparent 70%);transition:opacity .2s}
+  #halo.active{opacity:1}
+  #halo::before{content:'';width:28px;height:28px;border:1px solid #68ffd380;border-radius:50%;box-shadow:0 0 12px #68ffd322;transition:transform .2s,background .2s}
+  body:has(:is(a,button,summary):hover) #halo::before{transform:scale(1.45);background:#68ffd314}
+  body:has(dialog[open]) #halo{display:none}
+  .project:hover{border-color:#68ffd3aa;box-shadow:0 0 24px #68ffd312}
+  .project:hover .row svg{transform:rotate(90deg)}
+  .project .row svg{transition:transform .3s}
+}
 </style><link rel="preload" href="knot.webp" as="image" fetchpriority="high">
-</head><body id="top">
+</head><body id="top"><div id="halo" aria-hidden="true"></div>
 <div class="top">
 <header class="wrap">
 <a class="logo" href="#top" aria-label="Anandu R Nair home"><svg aria-hidden="true" viewBox="0 0 40 32"><path d="M0 31 17 1H24L7 31ZM12 31 24 10 36 31H28L24 23 19.5 31Z"/></svg>Anandu R Nair</a>
@@ -307,6 +318,17 @@ body>*:not(#resume),#resume button,#downloadResume{display:none!important}
 </div></dialog><script>
 'use strict';
 const el=id=>document.getElementById(id);
+const halo=el('halo');
+const finePointer=matchMedia('(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference)');
+function hideHalo(){halo.classList.remove('active')}
+window.addEventListener('pointermove',event=>{
+  if(!finePointer.matches||event.pointerType!=='mouse')return hideHalo();
+  halo.style.transform='translate3d('+event.clientX+'px,'+event.clientY+'px,0)';
+  halo.classList.add('active');
+},{passive:true});
+document.documentElement.addEventListener('pointerleave',hideHalo);
+window.addEventListener('blur',hideHalo);
+document.addEventListener('keydown',hideHalo);
 const nav=el('nav'),menu=el('menu');
 function setMenu(open){
   menu.setAttribute('aria-expanded',String(open));
