@@ -52,6 +52,9 @@ h1{font-size:clamp(3rem,6.5vw,6.15rem);margin:19px 0 21px;letter-spacing:-.068em
 .place span{width:4px;height:4px;border-radius:100%;background:#5c736d;margin:0 4px}
 .visual{width:53%;aspect-ratio:1;position:absolute;right:-5%;top:49%;transform:translateY(-50%)}
 #knot{background:center/contain no-repeat url("./knot.webp");width:100%;height:100%;display:block;cursor:grab}
+#knot.moving:not(.live){animation:spin 50s linear infinite}
+#knot.live{background-image:none}
+@keyframes spin{to{transform:rotate(360deg)}}
 #knot:active{cursor:grabbing}
 #motion{position:absolute;right:5%;bottom:12%;height:36px;width:36px;border:1px solid #324642;border-radius:50%;display:grid;place-items:center;color:#b1c6c0;background:#08110f}
 #motion[hidden]{display:none}
@@ -190,7 +193,8 @@ body>*:not(#resume),#resume button,#downloadResume{display:none!important}
 #resume h4{font-size:11pt;margin:6pt 0 1pt}
 #resume p,#resume a{font-size:10.5pt;color:#172020;line-height:1.45}
 }
-</style></head><body id="top">
+</style><link rel="preload" href="knot.webp" as="image" fetchpriority="high">
+</head><body id="top">
 <div class="top">
 <header class="wrap">
 <a class="logo" href="#top" aria-label="Anandu R Nair home"><svg aria-hidden="true" viewBox="0 0 40 32"><path d="M0 31 17 1H24L7 31ZM12 31 24 10 36 31H28L24 23 19.5 31Z"/></svg>Anandu R Nair</a>
@@ -222,7 +226,7 @@ body>*:not(#resume),#resume button,#downloadResume{display:none!important}
 <main class="wrap">
 <section id="work"><h2>Selected work<em>.</em></h2><div class="cards">
 <button class="project" aria-label="View Vyntora AI project details" aria-haspopup="dialog" data-project="vyntora">
-<img src="vyntora.png" class="cover" style="object-fit:contain;padding:5%;background:linear-gradient(135deg,#172656,#4656cf)" alt="Vyntora sales dashboard showing revenue, profit and a sales trend" loading="lazy" decoding="async"><span class="desc"><span class="row">Vyntora AI<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 4v16M4 12h16"/></svg></span>
+<img src="vyntora.png" class="cover" style="object-fit:contain;padding:5%;background:linear-gradient(135deg,#172656,#4656cf)" alt="Vyntora sales dashboard showing revenue, profit and a sales trend" loading="eager" decoding="async"><span class="desc"><span class="row">Vyntora AI<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 4v16M4 12h16"/></svg></span>
 <span class="description">A business copilot that helps retailers explore sales, spot margin changes and test pricing decisions.</span><span class="tags"><span>Next.js</span><span>FastAPI</span><span>Gemini</span></span></span></button>
 <button class="project" aria-label="View Dovient project details" aria-haspopup="dialog" data-project="p0">
 <svg aria-hidden="true" viewBox="0 0 640 390" preserveAspectRatio="xMidYMid slice" class="cover"><defs><linearGradient id="blue" x2=".8" y2="1"><stop stop-color="#112d4a"/><stop offset="1" stop-color="#377bca"/></linearGradient></defs>
@@ -240,10 +244,10 @@ body>*:not(#resume),#resume button,#downloadResume{display:none!important}
 <rect x="176" y="245" width="15" height="45" fill="#548fff" rx="4"/><rect x="176" y="267.05" width="15" height="22.95" fill="#80e7ed" rx="3"/><rect x="203" y="218" width="15" height="72" fill="#548fff" rx="4"/><rect x="203" y="253.28" width="15" height="36.72" fill="#80e7ed" rx="3"/><rect x="230" y="226" width="15" height="64" fill="#548fff" rx="4"/><rect x="230" y="257.36" width="15" height="32.64" fill="#80e7ed" rx="3"/><rect x="257" y="194" width="15" height="96" fill="#548fff" rx="4"/><rect x="257" y="241.04" width="15" height="48.96" fill="#80e7ed" rx="3"/><rect x="284" y="214" width="15" height="76" fill="#548fff" rx="4"/><rect x="284" y="251.24" width="15" height="38.76" fill="#80e7ed" rx="3"/><rect x="311" y="207" width="15" height="83" fill="#548fff" rx="4"/><rect x="311" y="247.67000000000002" width="15" height="42.33" fill="#80e7ed" rx="3"/><rect x="338" y="186" width="15" height="104" fill="#548fff" rx="4"/><rect x="338" y="236.96" width="15" height="53.04" fill="#80e7ed" rx="3"/><rect x="365" y="202" width="15" height="88" fill="#548fff" rx="4"/><rect x="365" y="245.12" width="15" height="44.88" fill="#80e7ed" rx="3"/><rect x="392" y="172" width="15" height="118" fill="#548fff" rx="4"/><rect x="392" y="229.82" width="15" height="60.18" fill="#80e7ed" rx="3"/><rect x="419" y="201" width="15" height="89" fill="#548fff" rx="4"/><rect x="419" y="244.61" width="15" height="45.39" fill="#80e7ed" rx="3"/><rect x="446" y="221" width="15" height="69" fill="#548fff" rx="4"/><rect x="446" y="254.81" width="15" height="35.19" fill="#80e7ed" rx="3"/><rect x="473" y="183" width="15" height="107" fill="#548fff" rx="4"/><rect x="473" y="235.43" width="15" height="54.57" fill="#80e7ed" rx="3"/></g></svg><span class="desc"><span class="row">Dovient<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 4v16M4 12h16"/></svg></span>
 <span class="description">Enterprise maintenance software with offline access and an AI copilot.</span><span class="tags"><span>Next.js</span><span>TypeScript</span><span>NestJS</span></span></span></button>
 <button class="project" aria-label="View Palatte project details" aria-haspopup="dialog" data-project="p1">
-<img src="palatte.png" class="cover" style="object-fit:cover" alt="Palatte artist profile and artwork feed" loading="lazy" decoding="async"><span class="desc"><span class="row">Palatte<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 4v16M4 12h16"/></svg></span>
+<img src="palatte.webp" class="cover" style="object-fit:cover" alt="Palatte artist profile and artwork feed" loading="eager" decoding="async"><span class="desc"><span class="row">Palatte<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 4v16M4 12h16"/></svg></span>
 <span class="description">A social platform where artists share their work and find freelance projects.</span><span class="tags"><span>Next.js</span><span>Express.js</span><span>MongoDB</span></span></span></button>
 <button class="project" aria-label="View Pixel Games project details" aria-haspopup="dialog" data-project="p2">
-<img src="pixelgames.png" class="cover" style="object-fit:cover" alt="Pixel Games storefront and shopping cart" loading="lazy" decoding="async"><span class="desc"><span class="row">Pixel Games<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 4v16M4 12h16"/></svg></span>
+<img src="pixelgames.webp" class="cover" style="object-fit:cover" alt="Pixel Games storefront and shopping cart" loading="eager" decoding="async"><span class="desc"><span class="row">Pixel Games<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 4v16M4 12h16"/></svg></span>
 <span class="description">A gaming storefront with product search, wallet payments, and sales reporting.</span><span class="tags"><span>Node.js</span><span>Express.js</span><span>MongoDB</span></span></span></button>
 </div></section>
 <section class="split" id="experience">
@@ -356,192 +360,62 @@ setInterval(clock,10000);
 
 
 function art(){
-  let canvas=el('knot'),motion=el('motion');
+  const canvas=el('knot'),motion=el('motion');
   const media=matchMedia('(prefers-reduced-motion: reduce)');
-  const {sin,cos,PI}=Math,turn=PI*2;
-  let moving=!media.matches,onScreen=true,frame=0,last=0,t=0,ax=0,ay=0,dx=0,dy=0;
-  const normal=a=>a.map(x=>x/Math.hypot(...a));
-  const cross=([x,y,z],[a,b,c])=>[y*c-z*b,z*a-x*c,x*b-y*a];
-  function center(u){return [sin(u)+2*sin(2*u),cos(u)-2*cos(2*u),-1.15*sin(3*u)]}
-  function mesh(){
-    const data=[],index=[],rows=240,cols=48;
-    for(let r=0;r<=rows;r++){
-      const u=r*turn/rows,p=center(u);
-      const tangent=normal([cos(u)+4*cos(2*u),-sin(u)+4*sin(2*u),-3.45*cos(3*u)]);
-      const a=normal(cross(tangent,[0,0,1])),b=cross(tangent,a);
-      for(let s=0;s<=cols;s++){
-        const v=s*turn/cols+.42*sin(3*u)+u;
-        const n=a.map((x,j)=>x*cos(v)+b[j]*sin(v));
-        const radius=.697+.045*cos(u*5);
-        data.push(...p.map((x,j)=>x+radius*n[j]),...n,r/rows,s/cols);
-        if(r<rows&&s<cols){
-          const k=r*(cols+1)+s;
-          index.push(k,k+1,k+cols+1,k+cols+1,k+1,k+cols+2);
-        }
-      }
-    }
-    return [new Float32Array(data),new Uint16Array(index)];
-  }
-  function gpu(gl){
-    const program=gl.createProgram();
-    function shader(type,src){
-      const sh=gl.createShader(type);
-      gl.shaderSource(sh,src);gl.compileShader(sh);
-      if(!gl.getShaderParameter(sh,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(sh));
-      gl.attachShader(program,sh);
-    }
-    shader(gl.VERTEX_SHADER,`
-      attribute vec3 pos,norm;
-      attribute vec2 uv;
-      uniform vec3 angle;
-      varying vec3 N,P;
-      varying vec2 U;
-      mat2 rot(float a){return mat2(cos(a),sin(a),-sin(a),cos(a));}
-      vec3 turnPoint(vec3 p){
-        p.yz=rot(angle.x)*p.yz;
-        p.xz=rot(angle.y)*p.xz;
-        p.xy=rot(angle.z)*p.xy;
-        return p;
-      }
-      void main(){
-        P=turnPoint(pos);
-        N=turnPoint(norm);
-        U=uv;
-        gl_Position=vec4(P.xy*.236,-P.z*.19,1.);
-      }
-    `);
-    shader(gl.FRAGMENT_SHADER,`
-      precision highp float;
-      varying vec3 N,P;
-      varying vec2 U;
-      uniform float progress;
-      float line(float v,float width){
-        return 1.-smoothstep(0.,width,abs(fract(v+.5)-.5));
-      }
-      void main(){
-        vec3 n=normalize(N);
-        float z=clamp(n.z,0.,1.);
-        float edge=pow(1.-z,2.35);
-        float key=max(dot(n,normalize(vec3(-.55,.81,.34))),0.);
-        float fill=max(dot(n,normalize(vec3(.7,-.5,.25))),0.);
-        float bright=pow(key,4.)+.39*pow(fill,3.);
-        float curl=sin(U.x*18.84955+progress*.52+U.y*6.28318);
-        float deep=smoothstep(-1.9,1.6,P.z);
-        float light=.28+deep*.8;
-        float sweep=.5+.5*cos(U.x*12.56637+U.y*6.28318-progress*.7);
-        vec3 color=mix(vec3(.02,.58,.74), vec3(.10,1.,.68),sweep);
-        float a=line(U.y*48.+curl*.66,.23);
-        float b=line(U.x*174.,.21);
-        float c=line(U.y*12.+curl*.165,.058);
-        float intensity=.045+(.24+.61*bright)*a+(.115+.34*bright)*b+.54*a*b+.14*c;
-        intensity+=.52*bright+.87*edge;
-        vec3 rgb=color*intensity*light+vec3(.015,.07,.078)*(.35+deep);
-        rgb+=vec3(.53,.93,.88)*(pow(key,18.)*.62+edge*.49+(.55*bright+.12)*a*b)*light;
-        gl_FragColor=vec4(rgb,1.);
-      }
-    `);
-    gl.linkProgram(program);
-    if(!gl.getProgramParameter(program,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(program));
-    gl.useProgram(program);
-    const [verts,ind]=mesh();
-    gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());
-    gl.bufferData(gl.ARRAY_BUFFER,verts,gl.STATIC_DRAW);
-    for(const [name,n,off] of [['pos',3,0],['norm',3,12],['uv',2,24]]){
-      const id=gl.getAttribLocation(program,name);
-      gl.enableVertexAttribArray(id);
-      gl.vertexAttribPointer(id,n,gl.FLOAT,false,32,off);
-    }
-    gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,gl.createBuffer());
-    gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,ind,gl.STATIC_DRAW);
-    gl.enable(gl.DEPTH_TEST);
-    const angle=gl.getUniformLocation(program,'angle'),progress=gl.getUniformLocation(program,'progress');
-    return (x,y,z)=>{
-      gl.viewport(0,0,canvas.width,canvas.height);
-      gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
-      gl.uniform3f(angle,x,y,z);
-      gl.uniform1f(progress,t);
-      gl.drawElements(gl.TRIANGLES,ind.length,gl.UNSIGNED_SHORT,0);
-    };
+  if(media.matches||navigator.connection?.saveData)return;
+  let moving=true,visible=true,x=0,y=0;
+  motion.hidden=false;
+  motion.onclick=()=>{moving=!moving;sync()};
+  media.onchange=()=>{moving=!media.matches;sync()};
+  // Keep the rendered poster animated until the worker supplies a frame.
+  let worker,deadline,timer,last=0,busy=false;
+  function sync(){
+    motion.setAttribute('aria-label',moving?'Pause animation':'Play animation');
+    motion.querySelector('path').setAttribute('d',moving?'M8 5v14M16 5v14':'M6 4L20 12 6 20Z');
+    canvas.style.animationPlayState=moving&&visible?'running':'paused';
+    clearTimeout(timer);
+    if(worker&&moving&&visible&&!busy&&!document.hidden)timer=setTimeout(requestFrame,Math.max(0,42-performance.now()+last));
   }
   function fallback(){
-    const ctx=canvas.getContext('2d');
-    return (x,y,z)=>{
-      const w=canvas.width;
-      ctx.clearRect(0,0,w,w);
-      let points=[];
-      for(let i=0;i<440;i++){
-        let [a,b,c]=center(i*turn/440);
-        [b,c]=[b*cos(x)-c*sin(x),c*cos(x)+b*sin(x)];
-        [a,c]=[a*cos(y)-c*sin(y),c*cos(y)+a*sin(y)];
-        points.push([w*(.5+.118*(a*cos(z)-b*sin(z))),w*(.5-.118*(b*cos(z)+a*sin(z))),c,i]);
-      }
-      points.sort((a,b)=>a[2]-b[2]);
-      ctx.lineWidth=w/790;
-      points.forEach(([u,v,d,i])=>{
-        ctx.beginPath();ctx.arc(u,v,w*.082,0,turn);
-        ctx.fillStyle='#05221f';ctx.fill();
-        ctx.strokeStyle='hsl('+ (168+14*cos(i*.03+t)) +',90%,'+(52+16*d)+'%)';ctx.stroke();
-      });
-    };
+    clearTimeout(deadline);
+    clearTimeout(timer);
+    worker?.terminate();
+    worker=null;
+    output.transferFromImageBitmap(null);
+    canvas.classList.remove('live');
+    sync();
   }
-  let draw;
-  try{
-    const gl=canvas.getContext('webgl',{alpha:true,antialias:true,preserveDrawingBuffer:false});
-    draw=gl?gpu(gl):fallback();
-  }catch(e){
-    const old=canvas.cloneNode(false);
-    canvas.replaceWith(old);
-    canvas=old;
-    draw=fallback();
+  function requestFrame(){
+    busy=true;
+    const now=performance.now();
+    worker.postMessage({size:Math.min(720,Math.ceil(canvas.clientWidth*devicePixelRatio)),dt:Math.min(.06,(now-last)/1000),x,y});
+    last=now;
+    deadline=setTimeout(fallback,3500);
   }
-  function paint(){
-    draw(.27+.22*sin(t*.38)+ay,-.19+.35*sin(t*.31)+ax,.33+t*.09);
-  }
-  function size(){
-    const w=Math.min(960,Math.round(canvas.clientWidth*Math.min(1.5,window.devicePixelRatio||1.25)));
-    if(w&&canvas.width!==w)canvas.width=canvas.height=w;
-    paint();
-  }
-  function loop(now){
-    if(!moving||!onScreen){frame=0;return}
-    if(now-last>=30){
-      t+=Math.min(.055,(now-last)/1000);
-      ax+=(dx-ax)*.08;
-      ay+=(dy-ay)*.08;
-      last=now;paint();
-    }
-    frame=requestAnimationFrame(loop);
-  }
-  function sync(){
-    motion.innerHTML=moving?'<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14" stroke-width="3"/></svg>':'<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 4L20 12 6 20Z" fill="currentColor"/></svg>';
-    motion.setAttribute('aria-label',moving?'Pause animation':'Play animation');
-    if(!frame&&moving&&onScreen)frame=requestAnimationFrame(loop);
-  }
-  motion.onclick=()=>{moving=!moving;sync()};
-  motion.onpointerdown=e=>e.stopPropagation();
-  if(media.addEventListener)media.addEventListener('change',()=>{moving=!media.matches;sync()});
   canvas.onpointermove=e=>{
     const r=canvas.getBoundingClientRect();
-    dx=(e.clientX-r.left)/r.width-.5;
-    dy=(e.clientY-r.top)/r.height-.5;
+    x=(e.clientX-r.left)/r.width-.5;
+    y=(e.clientY-r.top)/r.height-.5;
   };
-  canvas.onpointerleave=()=>{dx=dy=0};
-  if('IntersectionObserver' in window)new IntersectionObserver(([entry])=>{onScreen=entry.isIntersecting;sync()}).observe(canvas);
-  window.addEventListener('resize',size);
-  size();sync();
-  canvas.style.backgroundImage="none";
-  motion.hidden=false;
-  canvas.addEventListener("webglcontextlost",()=>{
-    moving=false;
-    canvas.style.backgroundImage="";
-    motion.hidden=true;
-  });
+  canvas.onpointerleave=()=>{x=y=0};
+  document.addEventListener('visibilitychange',sync);
+  new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;sync()}).observe(canvas);
+  canvas.classList.add('moving');
+  if(!window.OffscreenCanvas||!window.Worker)return;
+  const output=canvas.getContext('bitmaprenderer');
+  if(!output)return;
+  worker=new Worker('knot-worker.js');
+  worker.onerror=fallback;
+  worker.onmessage=({data})=>{
+    clearTimeout(deadline);
+    if(!data)return fallback();
+    output.transferFromImageBitmap(data);
+    canvas.classList.add('live');
+    busy=false;
+    sync();
+  };
+  sync();
 }
-// Give the page a full frame before starting optional graphics.
-requestAnimationFrame(()=>requestAnimationFrame(()=>{
-  if(matchMedia("(prefers-reduced-motion: reduce)").matches || navigator.connection?.saveData)return;
-  if(window.requestIdleCallback)requestIdleCallback(art,{timeout:1500});
-  else setTimeout(art,100);
-}));
+requestAnimationFrame(art);
 </script>
 </body></html>
